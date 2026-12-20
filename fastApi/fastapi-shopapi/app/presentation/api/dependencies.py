@@ -53,9 +53,6 @@ def get_token_blacklist_repository(db: Session = Depends(get_db)) -> TokenBlackl
     return SqlAlchemyTokenBlacklistRepository(db)
 
 
-# ── Casos de uso ────────────────────────────────────────────────────────
-
-
 def get_register_use_case(
     users: UserRepository = Depends(get_user_repository),
     hasher: PasswordHasher = Depends(get_password_hasher),
@@ -99,9 +96,6 @@ def get_logout_use_case(
     tokens: TokenService = Depends(get_token_service),
 ) -> LogoutUseCase:
     return LogoutUseCase(blacklist, tokens)
-
-
-# ── Dependencias de autenticación/autorización HTTP ────────────────────────
 
 
 def get_current_user(
