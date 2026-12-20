@@ -1,25 +1,25 @@
-# EXPEDIENTE FASTAPI-SHOPAPI-MP · Rama 05 — Modelos ORM, mappers y repositorios concretos
+# EXPEDIENTE FASTAPI-SHOPAPI-MP · Rama 06 — Alta y acceso de detectives (bcrypt + JWT) y composition root
 
 | Campo | Detalle |
 |---|---|
 | **Detective a cargo** | **Hernán Varas** |
-| **N.º de expediente** | FASTAPI-SHOPAPI-MP-05 |
-| **Rama equivalente** | `FASTAPI-SHOPAPI-05-MODELOS-SQLALCHEMY` (proyecto normal) |
+| **N.º de expediente** | FASTAPI-SHOPAPI-MP-06 |
+| **Rama equivalente** | `FASTAPI-SHOPAPI-06-REGISTER-LOGIN` (proyecto normal) |
 | **Asunto** | API de expedientes policiales con Clean Architecture (domain → application → infrastructure/presentation) |
-| **Estado del caso** | Pruebas verificadas: **20 passed** |
+| **Estado del caso** | Pruebas verificadas: **27 passed** |
 
 ## Parte policial
 
 Quien suscribe, Detective **Hernán Varas**, deja constancia de que en la presente
 rama se practicaron las siguientes diligencias:
 
-1. Se declaran los **modelos ORM** en `app/infrastructure/db/models_mp/` (un archivo por tabla): `detectives`, `delitos`, `evidencias`, `expedientes`, `items_expediente`, `password_reset_tokens` y `blacklisted_tokens`.
-2. Se redactan los **mappers ORM → entidad** (`persistence/mappers_mp.py`).
-3. Se implementan los **seis repositorios concretos** (`Sqlalchemy*Repository`), únicos lugares que escriben SQL.
-4. Se refuerza `tests/conftest.py`: base SQLite en memoria, recreada desde cero en cada prueba, con `dependency_overrides`.
-5. Se agrega `tests/test_repositories_mp.py`.
+1. Se crean los casos de uso `RegisterDetectiveUseCase` y `LoginUseCase`.
+2. Se implementan los adaptadores de seguridad: `BcryptPasswordHasher` y `JoseTokenService`.
+3. Se publican `POST /api/auth/register/` y `POST /api/auth/login/`.
+4. Se registra el traductor de errores (`error_handlers_mp.py`) y se abre el **composition root** (`dependencies_mp.py`).
+5. Se agrega `tests/test_auth_mp.py` (alta, duplicados, credenciales inválidas).
 
-Las diligencias de las ramas anteriores (01 a 04) se conservan íntegras en este expediente.
+Las diligencias de las ramas anteriores (01 a 05) se conservan íntegras en este expediente.
 
 ## Tabla de equivalencias con el proyecto normal
 
@@ -44,7 +44,7 @@ uv run uvicorn app.main_mp:app --reload
 ## Verificación de la evidencia (pruebas)
 
 ```bash
-uv run pytest tests/ -q          # 20 passed
+uv run pytest tests/ -q          # 27 passed
 grep -rn "from app.infrastructure\|from app.presentation" app/domain/ app/application/   # no debe devolver nada
 ```
 
