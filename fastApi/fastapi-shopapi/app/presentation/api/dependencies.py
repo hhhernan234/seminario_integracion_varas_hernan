@@ -74,9 +74,6 @@ def get_password_reset_repository(db: Session = Depends(get_db)) -> PasswordRese
     return SqlAlchemyPasswordResetRepository(db)
 
 
-# ── Casos de uso ────────────────────────────────────────────────────────
-
-
 def get_register_use_case(
     users: UserRepository = Depends(get_user_repository),
     hasher: PasswordHasher = Depends(get_password_hasher),
@@ -137,9 +134,6 @@ def get_confirm_password_reset_use_case(
     hasher: PasswordHasher = Depends(get_password_hasher),
 ) -> ConfirmPasswordResetUseCase:
     return ConfirmPasswordResetUseCase(users, reset_tokens, hasher)
-
-
-# ── Dependencias de autenticación/autorización HTTP ────────────────────────
 
 
 def get_current_user(
