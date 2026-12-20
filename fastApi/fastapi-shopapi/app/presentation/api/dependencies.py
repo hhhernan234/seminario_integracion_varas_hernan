@@ -32,14 +32,8 @@ def get_token_service() -> TokenService:
     return _token_service
 
 
-# ── Repositorios (dependen de la sesión de BD, una por request) ───────────
-
-
 def get_user_repository(db: Session = Depends(get_db)) -> UserRepository:
     return SqlAlchemyUserRepository(db)
-
-
-# ── Casos de uso ────────────────────────────────────────────────────────
 
 
 def get_register_use_case(

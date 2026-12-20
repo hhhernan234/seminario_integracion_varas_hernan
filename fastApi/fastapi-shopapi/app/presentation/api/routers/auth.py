@@ -3,8 +3,15 @@ from fastapi import APIRouter, Depends, status
 
 from app.application.use_cases.auth.login import LoginUseCase
 from app.application.use_cases.auth.register_user import RegisterUserUseCase
-from app.presentation.api.dependencies import get_login_use_case, get_register_use_case
-from app.presentation.api.schemas.auth import LoginIn, RegisterIn, TokenResponse
+from app.presentation.api.dependencies import (
+    get_login_use_case,
+    get_register_use_case,
+)
+from app.presentation.api.schemas.auth import (
+    LoginIn,
+    RegisterIn,
+    TokenResponse,
+)
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -36,3 +43,5 @@ def login(
 ) -> TokenResponse:
     resultado = use_case.execute(payload.username, payload.password)
     return _to_token_response(resultado)
+
+
