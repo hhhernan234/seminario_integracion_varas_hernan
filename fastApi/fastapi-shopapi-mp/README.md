@@ -1,25 +1,25 @@
-# EXPEDIENTE FASTAPI-SHOPAPI-MP · Rama 04 — Puertos y vocabulario de errores del caso
+# EXPEDIENTE FASTAPI-SHOPAPI-MP · Rama 05 — Modelos ORM, mappers y repositorios concretos
 
 | Campo | Detalle |
 |---|---|
 | **Detective a cargo** | **Hernán Varas** |
-| **N.º de expediente** | FASTAPI-SHOPAPI-MP-04 |
-| **Rama equivalente** | `FASTAPI-SHOPAPI-04-INTERFACES` (proyecto normal) |
+| **N.º de expediente** | FASTAPI-SHOPAPI-MP-05 |
+| **Rama equivalente** | `FASTAPI-SHOPAPI-05-MODELOS-SQLALCHEMY` (proyecto normal) |
 | **Asunto** | API de expedientes policiales con Clean Architecture (domain → application → infrastructure/presentation) |
-| **Estado del caso** | Pruebas verificadas: **14 passed** |
+| **Estado del caso** | Pruebas verificadas: **20 passed** |
 
 ## Parte policial
 
 Quien suscribe, Detective **Hernán Varas**, deja constancia de que en la presente
 rama se practicaron las siguientes diligencias:
 
-1. Se redactan las **excepciones de dominio** (`app/domain/exceptions_mp.py`): el vocabulario de errores del caso.
-2. Se registran los **objetos de valor** (`Page`, `DetectiveStats`, `DelitoStats`, `EvidenciaStats`, `ExpedienteStats`) y el `UploadedFile`.
-3. Se establecen los **seis puertos de repositorio**: `DetectiveRepository`, `DelitoRepository`, `EvidenciaRepository`, `ExpedienteRepository`, `PasswordResetRepository` y `TokenBlacklistRepository`.
-4. Se establecen los **puertos de servicio**: `PasswordHasher`, `TokenService`, `EmailSender` e `ImageStorage`, más las funciones puras `slugify` y `password_reset_tokens`.
-5. Se agrega `tests/test_ports_mp.py` con un repositorio falso en memoria (el puerto es intercambiable).
+1. Se declaran los **modelos ORM** en `app/infrastructure/db/models_mp/` (un archivo por tabla): `detectives`, `delitos`, `evidencias`, `expedientes`, `items_expediente`, `password_reset_tokens` y `blacklisted_tokens`.
+2. Se redactan los **mappers ORM → entidad** (`persistence/mappers_mp.py`).
+3. Se implementan los **seis repositorios concretos** (`Sqlalchemy*Repository`), únicos lugares que escriben SQL.
+4. Se refuerza `tests/conftest.py`: base SQLite en memoria, recreada desde cero en cada prueba, con `dependency_overrides`.
+5. Se agrega `tests/test_repositories_mp.py`.
 
-Las diligencias de las ramas anteriores (01 a 03) se conservan íntegras en este expediente.
+Las diligencias de las ramas anteriores (01 a 04) se conservan íntegras en este expediente.
 
 ## Tabla de equivalencias con el proyecto normal
 
@@ -44,7 +44,7 @@ uv run uvicorn app.main_mp:app --reload
 ## Verificación de la evidencia (pruebas)
 
 ```bash
-uv run pytest tests/ -q          # 14 passed
+uv run pytest tests/ -q          # 20 passed
 grep -rn "from app.infrastructure\|from app.presentation" app/domain/ app/application/   # no debe devolver nada
 ```
 
