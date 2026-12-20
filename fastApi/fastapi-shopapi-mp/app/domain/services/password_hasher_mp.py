@@ -1,0 +1,11 @@
+# app/domain/services/password_hasher_mp.py
+# Expediente policial — a cargo del Detective Hernán Varas
+from abc import ABC, abstractmethod
+
+
+class PasswordHasher(ABC):
+    @abstractmethod
+    def hash(self, plain_password: str) -> str: ...
+
+    @abstractmethod
+    def verify(self, plain_password: str, hashed_password: str) -> bool: ...
