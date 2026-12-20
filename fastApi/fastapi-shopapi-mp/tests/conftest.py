@@ -51,3 +51,32 @@ def db_session() -> Session:  # type: ignore
         yield db
     finally:
         db.close()
+
+
+@pytest.fixture()
+def staff_client(client: TestClient, db_session: Session):
+    """Registra al Detective Hernán Varas, lo promueve a staff directamente en
+    la BD y devuelve el TestClient con el header Authorization ya puesto."""
+    from app.infrastructure.db.models_mp import DetectiveModel
+
+    register = client.post(
+        "/api/auth/register/",
+        json={
+            "username": "hernan_varas",
+            "email": "hernan.varas@policia.com",
+            "password": "clave12345",
+            "password2": "clave12345",
+        },
+    )
+    detective_id = register.json()["detective_id"]
+
+    model = db_session.get(DetectiveModel, detective_id)
+    model.is_staff = True
+    db_session.commit()
+
+    login = client.post(
+        "/api/auth/login/", json={"username": "hernan_varas", "password": "clave12345"}
+    )
+    access = login.json()["access"]
+    client.headers.update({"Authorization": f"Bearer {access}"})
+    return client

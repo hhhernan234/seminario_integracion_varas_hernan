@@ -6,7 +6,7 @@ from fastapi.staticfiles import StaticFiles
 
 from app.infrastructure.config_mp import settings
 from app.presentation.api.error_handlers_mp import register_exception_handlers
-from app.presentation.api.routers import auth_mp, debug_mp, health_mp
+from app.presentation.api.routers import auth_mp, debug_mp, delitos_mp, health_mp
 
 app = FastAPI(
     title="ExpedientesAPI (FastAPI edition) - Hernán Varas",
@@ -35,6 +35,7 @@ register_exception_handlers(app)
 app.include_router(health_mp.router, prefix="/api")
 app.include_router(debug_mp.router, prefix="/api")
 app.include_router(auth_mp.router, prefix="/api")
+app.include_router(delitos_mp.router, prefix="/api")
 
 settings.MEDIA_ROOT.mkdir(parents=True, exist_ok=True)
 app.mount(settings.MEDIA_URL, StaticFiles(directory=settings.MEDIA_ROOT), name="media")

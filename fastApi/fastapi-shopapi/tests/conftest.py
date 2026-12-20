@@ -51,7 +51,7 @@ def db_session() -> Session: # type: ignore
     finally:
         db.close()
 
-# tests/conftest.py — se añade al final del archivo
+# staff_client: cliente con token de staff listo (página 9)
 
 @pytest.fixture()
 def staff_client(client: TestClient, db_session: Session):
