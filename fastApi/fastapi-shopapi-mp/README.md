@@ -1,25 +1,25 @@
-# EXPEDIENTE FASTAPI-SHOPAPI-MP · Rama 08 — Recuperación de credenciales y primer oficio por correo
+# EXPEDIENTE FASTAPI-SHOPAPI-MP · Rama 09 — Catálogo de delitos: CRUD, estadísticas y evidencias por delito
 
 | Campo | Detalle |
 |---|---|
 | **Detective a cargo** | **Hernán Varas** |
-| **N.º de expediente** | FASTAPI-SHOPAPI-MP-08 |
-| **Rama equivalente** | `FASTAPI-SHOPAPI-08-PASSWORD-RESET` (proyecto normal) |
+| **N.º de expediente** | FASTAPI-SHOPAPI-MP-09 |
+| **Rama equivalente** | `FASTAPI-SHOPAPI-09-CRUD-DELITOS` (proyecto normal) |
 | **Asunto** | API de expedientes policiales con Clean Architecture (domain → application → infrastructure/presentation) |
-| **Estado del caso** | Pruebas verificadas: **39 passed** |
+| **Estado del caso** | Pruebas verificadas: **50 passed** |
 
 ## Parte policial
 
 Quien suscribe, Detective **Hernán Varas**, deja constancia de que en la presente
 rama se practicaron las siguientes diligencias:
 
-1. Se agregan `RequestPasswordResetUseCase` y `ConfirmPasswordResetUseCase`.
-2. Regla de reserva: **nunca se revela si un correo está registrado** (misma respuesta siempre).
-3. Se implementa `ConsoleSmtpEmailSender` (oficio por consola o SMTP) y se registra en el composition root.
-4. Se publican `POST /api/auth/password-reset/` y `POST /api/auth/password-reset/confirm/`.
-5. Se agrega `tests/test_password_reset_mp.py`. **Requiere `DEBUG=true` en el `.env`.**
+1. Se agregan siete casos de uso del catálogo de delitos: listar, crear, obtener, actualizar (PATCH), reemplazar (PUT), eliminar y estadísticas, más las evidencias de un delito.
+2. Se publican `/api/delitos/`, `/api/delitos/stats/`, `/api/delitos/{id}/` y `/api/delitos/{id}/evidencias/`.
+3. Se incorpora la **paginación estilo DRF** (`count / next / previous / results`) y el mapper de presentación.
+4. `staff_write_or_read` protege por primera vez un recurso: leer, cualquier detective; escribir, solo staff.
+5. Se agrega el fixture `staff_client` (promueve al Detective Hernán Varas a staff) y `tests/test_delitos_mp.py`.
 
-Las diligencias de las ramas anteriores (01 a 07) se conservan íntegras en este expediente.
+Las diligencias de las ramas anteriores (01 a 08) se conservan íntegras en este expediente.
 
 ## Tabla de equivalencias con el proyecto normal
 
@@ -44,7 +44,7 @@ uv run uvicorn app.main_mp:app --reload
 ## Verificación de la evidencia (pruebas)
 
 ```bash
-uv run pytest tests/ -q          # 39 passed
+uv run pytest tests/ -q          # 50 passed
 grep -rn "from app.infrastructure\|from app.presentation" app/domain/ app/application/   # no debe devolver nada
 ```
 

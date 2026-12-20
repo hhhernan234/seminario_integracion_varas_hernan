@@ -5,7 +5,7 @@ from fastapi.staticfiles import StaticFiles
 
 from app.infrastructure.config import settings
 from app.presentation.api.error_handlers import register_exception_handlers
-from app.presentation.api.routers import auth, debug, health
+from app.presentation.api.routers import auth, categories, debug, health
 
 app = FastAPI(
     title="ShopAPI (FastAPI edition)",
@@ -34,6 +34,7 @@ register_exception_handlers(app)
 app.include_router(health.router, prefix="/api")
 app.include_router(debug.router, prefix="/api")
 app.include_router(auth.router, prefix="/api")
+app.include_router(categories.router, prefix="/api")
 
 settings.MEDIA_ROOT.mkdir(parents=True, exist_ok=True)
 app.mount(settings.MEDIA_URL, StaticFiles(directory=settings.MEDIA_ROOT), name="media")
