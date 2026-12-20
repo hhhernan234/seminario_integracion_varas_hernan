@@ -1,25 +1,25 @@
-# EXPEDIENTE FASTAPI-SHOPAPI-MP · Rama 07 — Ciclo de vida del token: refresh, verify, logout y /me/
+# EXPEDIENTE FASTAPI-SHOPAPI-MP · Rama 08 — Recuperación de credenciales y primer oficio por correo
 
 | Campo | Detalle |
 |---|---|
 | **Detective a cargo** | **Hernán Varas** |
-| **N.º de expediente** | FASTAPI-SHOPAPI-MP-07 |
-| **Rama equivalente** | `FASTAPI-SHOPAPI-07-REFRESH-TOKEN` (proyecto normal) |
+| **N.º de expediente** | FASTAPI-SHOPAPI-MP-08 |
+| **Rama equivalente** | `FASTAPI-SHOPAPI-08-PASSWORD-RESET` (proyecto normal) |
 | **Asunto** | API de expedientes policiales con Clean Architecture (domain → application → infrastructure/presentation) |
-| **Estado del caso** | Pruebas verificadas: **33 passed** |
+| **Estado del caso** | Pruebas verificadas: **39 passed** |
 
 ## Parte policial
 
 Quien suscribe, Detective **Hernán Varas**, deja constancia de que en la presente
 rama se practicaron las siguientes diligencias:
 
-1. Se agregan `ResolveCurrentDetectiveUseCase`, `RefreshTokenUseCase`, `VerifyTokenUseCase` y `LogoutUseCase`.
-2. Se publican `GET /api/auth/me/`, `POST /api/auth/token/refresh/`, `POST /api/auth/token/verify/` y `POST /api/auth/logout/`.
-3. El composition root incorpora `get_current_detective`, `require_staff_detective` y `staff_write_or_read`.
-4. El refresh token **rota** en cada uso: el anterior queda en la lista negra.
-5. Se amplían las pruebas de `tests/test_auth_mp.py`.
+1. Se agregan `RequestPasswordResetUseCase` y `ConfirmPasswordResetUseCase`.
+2. Regla de reserva: **nunca se revela si un correo está registrado** (misma respuesta siempre).
+3. Se implementa `ConsoleSmtpEmailSender` (oficio por consola o SMTP) y se registra en el composition root.
+4. Se publican `POST /api/auth/password-reset/` y `POST /api/auth/password-reset/confirm/`.
+5. Se agrega `tests/test_password_reset_mp.py`. **Requiere `DEBUG=true` en el `.env`.**
 
-Las diligencias de las ramas anteriores (01 a 06) se conservan íntegras en este expediente.
+Las diligencias de las ramas anteriores (01 a 07) se conservan íntegras en este expediente.
 
 ## Tabla de equivalencias con el proyecto normal
 
@@ -44,7 +44,7 @@ uv run uvicorn app.main_mp:app --reload
 ## Verificación de la evidencia (pruebas)
 
 ```bash
-uv run pytest tests/ -q          # 33 passed
+uv run pytest tests/ -q          # 39 passed
 grep -rn "from app.infrastructure\|from app.presentation" app/domain/ app/application/   # no debe devolver nada
 ```
 

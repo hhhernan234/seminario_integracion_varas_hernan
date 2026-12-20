@@ -2,18 +2,22 @@
 # Expediente policial — a cargo del Detective Hernán Varas
 from fastapi import APIRouter, Depends, status
 
+from app.application.use_cases.auth.confirm_password_reset_mp import ConfirmPasswordResetUseCase
 from app.application.use_cases.auth.login_mp import LoginUseCase
 from app.application.use_cases.auth.logout_mp import LogoutUseCase
 from app.application.use_cases.auth.refresh_token_mp import RefreshTokenUseCase
 from app.application.use_cases.auth.register_detective_mp import RegisterDetectiveUseCase
+from app.application.use_cases.auth.request_password_reset_mp import RequestPasswordResetUseCase
 from app.application.use_cases.auth.verify_token_mp import VerifyTokenUseCase
 from app.domain.entities.detective_mp import Detective
 from app.presentation.api.dependencies_mp import (
+    get_confirm_password_reset_use_case,
     get_current_detective,
     get_login_use_case,
     get_logout_use_case,
     get_refresh_token_use_case,
     get_register_use_case,
+    get_request_password_reset_use_case,
     get_verify_token_use_case,
 )
 from app.presentation.api.schemas.auth_mp import (
@@ -26,6 +30,7 @@ from app.presentation.api.schemas.auth_mp import (
     TokenVerifyIn,
 )
 from app.presentation.api.schemas.detective_mp import DetectiveOut
+from app.presentation.api.schemas.password_reset_mp import PasswordResetConfirmIn, PasswordResetRequestIn
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -90,3 +95,19 @@ def logout(
 ) -> dict:
     mensaje = use_case.execute(payload.refresh)
     return {"message": mensaje}
+
+
+@router.post("/password-reset/")
+def request_password_reset(
+    payload: PasswordResetRequestIn,
+    use_case: RequestPasswordResetUseCase = Depends(get_request_password_reset_use_case),
+) -> dict:
+    return use_case.execute(payload.email)
+
+
+@router.post("/password-reset/confirm/")
+def confirm_password_reset(
+    payload: PasswordResetConfirmIn,
+    use_case: ConfirmPasswordResetUseCase = Depends(get_confirm_password_reset_use_case),
+) -> dict:
+    return use_case.execute(payload.uid, payload.token, payload.new_password, payload.new_password2)
